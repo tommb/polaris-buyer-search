@@ -1,9 +1,7 @@
-
 'use client'
 
 import Link from 'next/link'
 import HamburgerMenu from '@/components/HamburgerMenu'
-import { useState } from 'react'
 
 function BarkLogo() {
   return (
@@ -26,28 +24,6 @@ const anchors: Array<{ id: string; label: string }> = [
 ];
 
 export default function ProfilePage() {
-  const [isEditingBusiness, setIsEditingBusiness] = useState(false)
-  const [isEditingContact, setIsEditingContact] = useState(false)
-
-  const [businessName, setBusinessName] = useState('Ollie Fitness')
-  const [introduction, setIntroduction] = useState(
-    "Hi I'm Ollie and I am a Personal Trainer and Pilates Instructor with a background in health as a pharmacist."
-  )
-  const [employees, setEmployees] = useState('2-10 employees')
-  const [yearFounded, setYearFounded] = useState('2014')
-  const [website, setWebsite] = useState('www.bunesswebsite. com')
-
-  const [email, setEmail] = useState('ollie.fitness@mail.com')
-  const [phone, setPhone] = useState('+61 2 1234-5678')
-
-  function resetBusiness() {
-    setIsEditingBusiness(false)
-  }
-
-  function resetContact() {
-    setIsEditingContact(false)
-  }
-
   return (
     <div className="min-h-screen bg-white">
       {/* Top navigation */}
@@ -105,150 +81,16 @@ export default function ProfilePage() {
               <div className="mt-4 flex gap-3">
                 <div className="h-[100px] w-[140px] rounded bg-gray-100" />
                 <div className="flex-1 grid gap-3">
-                  {/* Business information card */}
-                  <div className="group rounded-md border border-gray-200 p-3 transition-colors hover:bg-blue-50 hover:border-blue-200">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <h3 className="text-lg font-medium text-neutral-950">Business information</h3>
-                        <p className="text-sm text-neutral-500">Keep your business details up to date so clients can find and trust you easily</p>
-                      </div>
-                      {!isEditingBusiness && (
-                        <button
-                          className="invisible group-hover:visible text-sm font-medium text-neutral-950 underline hover:text-neutral-700"
-                          onClick={() => setIsEditingBusiness(true)}
-                        >
-                          Edit
-                        </button>
-                      )}
-                    </div>
-
-                    {!isEditingBusiness ? (
-                      <div className="mt-3 grid gap-2 text-sm text-neutral-950">
-                        <div className="font-medium">Business name</div>
-                        <div>{businessName}</div>
-                        <div className="font-medium mt-2">Your introduction</div>
-                        <div className="text-neutral-950/90">{introduction}</div>
-                        <div className="font-medium mt-2">Number of employees</div>
-                        <div>{employees}</div>
-                        <div className="font-medium mt-2">Year founded</div>
-                        <div>{yearFounded}</div>
-                        <div className="font-medium mt-2">Website</div>
-                        <div>{website}</div>
-                      </div>
-                    ) : (
-                      <form
-                        className="mt-3 grid gap-3"
-                        onSubmit={(e) => {
-                          e.preventDefault();
-                          setIsEditingBusiness(false);
-                        }}
-                      >
-                        <label className="grid gap-1 text-sm">
-                          <span className="font-medium text-neutral-950">Business name</span>
-                          <input
-                            value={businessName}
-                            onChange={(e) => setBusinessName(e.target.value)}
-                            className="h-9 rounded-md border border-gray-300 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                          />
-                        </label>
-                        <label className="grid gap-1 text-sm">
-                          <span className="font-medium text-neutral-950">Your introduction</span>
-                          <textarea
-                            value={introduction}
-                            onChange={(e) => setIntroduction(e.target.value)}
-                            rows={4}
-                            className="rounded-md border border-gray-300 p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                          />
-                        </label>
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                          <label className="grid gap-1 text-sm">
-                            <span className="font-medium text-neutral-950">Employees</span>
-                            <input
-                              value={employees}
-                              onChange={(e) => setEmployees(e.target.value)}
-                              className="h-9 rounded-md border border-gray-300 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                            />
-                          </label>
-                          <label className="grid gap-1 text-sm">
-                            <span className="font-medium text-neutral-950">Year founded</span>
-                            <input
-                              value={yearFounded}
-                              onChange={(e) => setYearFounded(e.target.value)}
-                              className="h-9 rounded-md border border-gray-300 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                            />
-                          </label>
-                        </div>
-                        <label className="grid gap-1 text-sm">
-                          <span className="font-medium text-neutral-950">Website</span>
-                          <input
-                            value={website}
-                            onChange={(e) => setWebsite(e.target.value)}
-                            className="h-9 rounded-md border border-gray-300 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                          />
-                        </label>
-                        <div className="mt-1 flex gap-2">
-                          <button type="submit" className="px-4 h-9 rounded-md bg-neutral-900 text-white text-sm hover:bg-neutral-800">Save & update</button>
-                          <button type="button" onClick={resetBusiness} className="px-4 h-9 rounded-md border border-gray-300 text-sm hover:bg-gray-50">Cancel</button>
-                        </div>
-                      </form>
-                    )}
+                  <div className="rounded-md border border-gray-200 p-3 transition-colors hover:bg-gray-50 hover:border-gray-300">
+                    <h3 className="text-lg font-medium text-neutral-950">Business information</h3>
+                    <p className="text-sm text-neutral-500">Keep your business details up to date so clients can find and trust you easily</p>
+                    <div className="mt-2 text-sm text-neutral-950">Ollie Fitness</div>
                   </div>
-
-                  {/* Contact information card */}
-                  <div className="group rounded-md border border-gray-200 p-3 transition-colors hover:bg-blue-50 hover:border-blue-200">
-                    <div className="flex items-start justify-between gap-2">
-                      <div>
-                        <h3 className="text-lg font-medium text-neutral-950">Contact information</h3>
-                        <p className="text-sm text-neutral-500">We'll use this information to connect you with potential clients</p>
-                      </div>
-                      {!isEditingContact && (
-                        <button
-                          className="invisible group-hover:visible text-sm font-medium text-neutral-950 underline hover:text-neutral-700"
-                          onClick={() => setIsEditingContact(true)}
-                        >
-                          Edit
-                        </button>
-                      )}
-                    </div>
-
-                    {!isEditingContact ? (
-                      <div className="mt-3 grid gap-2 text-sm text-neutral-950">
-                        <div className="font-medium">Business email</div>
-                        <div>{email}</div>
-                        <div className="font-medium mt-2">Business phone</div>
-                        <div>{phone}</div>
-                      </div>
-                    ) : (
-                      <form
-                        className="mt-3 grid gap-3"
-                        onSubmit={(e) => {
-                          e.preventDefault();
-                          setIsEditingContact(false);
-                        }}
-                      >
-                        <label className="grid gap-1 text-sm">
-                          <span className="font-medium text-neutral-950">Business email</span>
-                          <input
-                            type="email"
-                            value={email}
-                            onChange={(e) => setEmail(e.target.value)}
-                            className="h-9 rounded-md border border-gray-300 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                          />
-                        </label>
-                        <label className="grid gap-1 text-sm">
-                          <span className="font-medium text-neutral-950">Business phone</span>
-                          <input
-                            value={phone}
-                            onChange={(e) => setPhone(e.target.value)}
-                            className="h-9 rounded-md border border-gray-300 px-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
-                          />
-                        </label>
-                        <div className="mt-1 flex gap-2">
-                          <button type="submit" className="px-4 h-9 rounded-md bg-neutral-900 text-white text-sm hover:bg-neutral-800">Save & update</button>
-                          <button type="button" onClick={resetContact} className="px-4 h-9 rounded-md border border-gray-300 text-sm hover:bg-gray-50">Cancel</button>
-                        </div>
-                      </form>
-                    )}
+                  <div className="rounded-md border border-gray-200 p-3 transition-colors hover:bg-gray-50 hover:border-gray-300">
+                    <h3 className="text-lg font-medium text-neutral-950">Contact information</h3>
+                    <p className="text-sm text-neutral-500">We'll use this information to connect you with potential clients</p>
+                    <div className="mt-2 text-sm text-neutral-950">ollie.fitness@mail.com</div>
+                    <div className="text-sm text-neutral-950">+61 2 1234-5678</div>
                   </div>
                 </div>
               </div>
